@@ -1,0 +1,888 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Minimal spanning forests and rough isometry to trees]{Free minimal spanning forests on graphs roughly isometric
+to trees: no as worded, yes for bounded degree and branching number one}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60K35, 05C05, 05C80, 82B43}
+\keywords{minimal spanning forest, free minimal spanning forest, rough isometry, tree, branching number, percolation}
+
+\begin{abstract}
+Lyons and Peres asked whether the free minimal spanning forest of a graph roughly isometric to a tree is almost surely
+a tree (Question~11.37 of their 2016 book). As worded, the question puts no bound on the degrees, and the answer is
+no. We give a connected, locally finite, simple, planar graph that is roughly isometric to the one-sided path
+$\mathbb N$ and whose free minimal spanning forest has exactly two components almost surely. This counterexample
+needs unbounded degrees. Our second main result gives the answer yes for every graph of bounded degree that is roughly
+isometric to a tree of branching number one. Examples are $\mathbb N$, $\mathbb Z$, any tree with finitely many ends,
+and any tree of subexponential growth. Such a graph has critical probability $1$ for bond percolation, and its free
+minimal spanning forest is almost surely a tree. Without a degree bound, a graph roughly isometric to $\mathbb N$ can
+have critical probability $0$, as ours does, whereas every bounded-degree graph roughly isometric to $\mathbb N$ has
+critical probability $1$. For trees of larger branching number we
+prove the positive answer for $T\square K_2$ whenever $T$ has positive critical probability, and for bundles of
+bounded fibres over trees of small branching number. The general bounded-degree case, including general Cayley graphs
+of virtually free groups, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Numbered items of the book of Lyons and Peres~\cite{LP} follow the electronic version posted by the authors, dated
+19 August 2026, at \url{https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf}. Question~11.37 carries the same number in
+the 2016 Cambridge University Press edition, as cited by Pete and Tim\'ar~\cite{PT}. Let $G=(V,E)$ be an infinite, connected, locally finite graph. Give the edges independent
+labels $U(e)$, each uniform on $[0,1]$. Almost surely the labels are distinct and lie in $(0,1)$. The \emph{free
+minimal spanning forest} $F_f=F_f(G)$ is the set of edges $e$ such that every path in $G$ joining the endpoints of $e$
+contains an edge $e'$ with $U(e')\ge U(e)$~\cite[Section~11.2]{LP}. Paths are finite. With distinct labels, an edge
+lies outside $F_f$ exactly when it is the edge of largest label on some finite simple cycle. We call the connected
+components of the graph $(V,F_f)$ the \emph{trees} of $F_f$; Lemma~\ref{lem:basic} shows that they are trees.
+
+A map $\varphi$ from the vertices of $G$ to the vertices of a graph $G'$ is a \emph{rough isometry} if there are
+constants $\alpha\ge1$ and $\beta\ge0$ such that
+\begin{equation}\label{eq:ri}
+\alpha^{-1}d(x,y)-\beta\le d'(\varphi x,\varphi y)\le\alpha\, d(x,y)+\beta\qquad\text{for all }x,y\in V,
+\end{equation}
+and every vertex of $G'$ is within distance $\beta$ of the image of $\varphi$~\cite[(2.20)]{LP}. Here $d$ and $d'$ are
+the graph distances. The graph $G$ is \emph{roughly isometric} to $G'$ if such a map exists.
+
+Question~11.37 of~\cite{LP}, in Chapter~11, asks the following. If $G$ is roughly isometric to a tree, is $F_f(G)$
+almost surely a single tree? The definition~\eqref{eq:ri}, which is (2.20) in Chapter~2 of~\cite{LP}, and the question
+put no bound on the degrees of $G$. Write $\mathbb N$ for the graph with vertices $0,1,2,\dots$ and edges $\{n,n+1\}$.
+It is a tree.
+
+\begin{theorem}\label{thm:main}
+There is a connected, locally finite, simple, planar graph $G$ with a rough isometry from $G$ onto $\mathbb N$ such
+that almost surely $F_f(G)$ has exactly two components. Both components are infinite trees. The degrees of $G$ are
+unbounded.
+\end{theorem}
+
+So the answer to Question~11.37 of~\cite{LP}, as worded, is no. The graph is built in Section~\ref{sec:example}. It is
+a ladder: two rails joined by single rungs, in which section $n$ of each rail, for $n\ge0$, consists of $16^{n+1}$
+parallel paths of length two. Along each rail the cheapest path through a section has a label that tends to zero
+quickly. The rungs of the first $n$ levels are all more expensive than that, from some level on. Each rail then
+carries a ray of the forest, and a rung of small label far out removes the largest edge of any forest path between the
+two rays.
+
+The counterexample rests on unbounded degrees. Without a degree bound, a graph roughly isometric to $\mathbb N$ can
+have $p_c=0$, as the graph of Theorem~\ref{thm:main} does (Remark~\ref{rem:prefix}), whereas every bounded-degree
+graph roughly isometric to $\mathbb N$ has $p_c=1$ (Theorem~\ref{thm:br1}); $p_c$ is defined below. The substantive form of the question is
+therefore the one for graphs of bounded degree. Our second main result answers it positively for trees of branching
+number one, and shows that the degrees must be unbounded in Theorem~\ref{thm:main}. To state it we recall the
+branching number~\cite[Chapter~1]{LP}. Let $T$ be an infinite, locally finite tree with a root $\rho$. Write $|x|$ for
+the distance from $\rho$ to a vertex $x$, and $e(x)$ for the edge from $x\neq\rho$ to its parent. A \emph{cutset} is a
+set $\Pi$ of edges such that every infinite simple path starting at $\rho$ contains an edge of $\Pi$. Then
+\begin{equation}\label{eq:br}
+\operatorname{br}T=\sup\Bigl\{\lambda\ge1:\ \inf_{\Pi}\sum_{e(x)\in\Pi}\lambda^{-|x|}>0\Bigr\},
+\end{equation}
+where the infimum is over cutsets. Taking $\lambda=1$ shows $\operatorname{br}T\ge1$. For a graph $G$ and $p\in[0,1]$,
+let $\Pp_p$ be the law of Bernoulli$(p)$ bond percolation on $G$, in which each edge is open with probability $p$,
+independently. The \emph{critical probability} is $p_c(G)=\sup\{p:\Pp_p[\text{there is an infinite open
+cluster}]=0\}$.
+
+\begin{theorem}\label{thm:br1}
+Let $G$ be an infinite connected graph of maximum degree $\Delta<\infty$, and let $T$ be a locally finite tree with
+$\operatorname{br}T=1$. Suppose that $\varphi$ maps the vertices of $G$ to those of $T$ and satisfies~\eqref{eq:ri},
+with $d'$ the distance of $T$. Then $p_c(G)=1$, and $F_f(G)$ is almost surely a single tree. This applies in
+particular when $T$ has finitely many ends, for example $T=\mathbb N$ or $T=\mathbb Z$, and when $T$ has
+subexponential growth (Corollary~\ref{cor:br1}).
+\end{theorem}
+
+Coarse surjectivity of $\varphi$ is not needed. Ends and growth are defined in Section~\ref{sec:br1}, where
+Corollary~\ref{cor:br1} shows that such trees have branching number one. So for every graph of bounded degree roughly
+isometric to a tree of branching number one, in particular to $\mathbb N$ or to $\mathbb Z$, the answer to
+Question~11.37 of~\cite{LP} is yes. Theorem~\ref{thm:main} shows that the degree bound cannot be dropped, even for
+$\mathbb N$.
+
+Among graphs roughly isometric to trees with $\operatorname{br}T>1$, one class is elementary: if every block of $G$
+is finite, then $F_f(G)$ is a tree (Proposition~\ref{prop:blocks}). We add two partial results. For graphs $T$ and $H$, the product $T\square H$
+has vertex set $V(T)\times V(H)$, and $(x,i)$ is adjacent to $(y,j)$ when $x=y$ and $ij$ is an edge of $H$, or when
+$i=j$ and $xy$ is an edge of $T$. Let $K_2$ be the graph with two vertices and one edge.
+
+\begin{theorem}\label{thm:ladder}
+Let $T$ be an infinite, locally finite tree with $p_c(T)>0$. Then $F_f(T\square K_2)$ is almost surely a single tree.
+This holds in particular when $T$ has bounded degree.
+\end{theorem}
+
+The graph $T\square K_2$ is roughly isometric to $T$, through the projection $(x,i)\mapsto x$. The second result
+concerns bundles. Let $T$ be an infinite, locally finite tree and let $k,h\ge1$ be integers. A \emph{bundle over $T$
+with parameters $(k,h)$} is a connected simple graph $G$ with a map $\pi$ from its vertices onto the vertices of $T$
+such that:
+\begin{enumerate}
+\item[(B1)] every fibre $\pi^{-1}(x)$ has at most $k$ vertices and induces a connected subgraph of $G$;
+\item[(B2)] every edge of $G$ either has both endpoints in one fibre, or joins $\pi^{-1}(x)$ to $\pi^{-1}(y)$ for an
+edge $xy$ of $T$;
+\item[(B3)] for every edge $xy$ of $T$ there are between $1$ and $h$ edges of $G$ joining $\pi^{-1}(x)$ to
+$\pi^{-1}(y)$.
+\end{enumerate}
+For example, $T\square H$ with $H$ finite and connected on $k$ vertices is a bundle with parameters $(k,k)$. For
+$b\ge1$ put
+\begin{equation}\label{eq:pstar}
+p^*(b)=1-(1-1/b)^{1/h},\qquad f_{k,h}(b)=b\bigl(1-p^*(b)^{k-1}\bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:bundle}
+Let $G$ be a bundle with parameters $(k,h)$ over an infinite, locally finite tree $T$ with
+$b=\operatorname{br}T<\infty$. If $f_{k,h}(b)<1$, then $F_f(G)$ is almost surely a single tree. For $k\ge2$ the
+function $f_{k,h}$ is continuous and strictly increasing on $[1,\infty)$, with $f_{k,h}(1)=0$ and
+$f_{k,h}(b)\to\infty$ as $b\to\infty$. So there is a unique $b_0(k,h)>1$ with $f_{k,h}(b_0(k,h))=1$, and the condition
+$f_{k,h}(b)<1$ is equivalent to $b<b_0(k,h)$. Moreover $b_0(2,2)=(1+\sqrt5)/2$, $b_0(3,2)=4/3$ and $b_0(3,3)>6/5$.
+\end{theorem}
+
+For $k=1$ every fibre is a single vertex, $f_{1,h}=0$, and $G$ is $T$ itself. Theorem~\ref{thm:bundle} gives, for
+instance, that $F_f(T\square K_3)$ is almost surely a tree when $\operatorname{br}T\le6/5$. It rests on a criterion
+valid on every locally finite graph (Theorem~\ref{thm:seal}). We do not know the answer to Question~11.37 of~\cite{LP}
+for graphs of bounded degree roughly isometric to trees of branching number larger than one, outside the cases covered
+by Proposition~\ref{prop:blocks} and Theorems~\ref{thm:ladder} and~\ref{thm:bundle}.
+
+\subsection*{Related results}
+The free and wired minimal spanning forests are studied by Lyons, Peres and Schramm~\cite{LPS} and in Chapter~11
+of~\cite{LP}. The wired forest $F_w$ is defined in the same way as $F_f$, except that paths may also pass through
+infinity; it is contained in $F_f$, and the edge of least label joining a finite vertex set to its complement lies in
+both forests~\cite[Section~11.2]{LP}. Lyons, Peres and Schramm show that $F_f=F_w$ almost surely if and only if for
+almost every $p$ there is almost surely at most one infinite cluster in Bernoulli$(p)$ bond percolation~\cite{LPS}.
+They also give planar graphs, built from half-planes of $\mathbb Z^2$, on which $F_f$ is
+disconnected~\cite[Section~6]{LPS}; those graphs are not roughly isometric to trees. The parallel objects for the
+uniform measure, the free and wired uniform spanning forests, are developed by Benjamini, Lyons, Peres and
+Schramm~\cite{BLPS}. Pete and Tim\'ar~\cite{PT} show that the free uniform spanning forest is disconnected on some
+Cayley graphs of virtually free groups, depending on the generating set; such Cayley graphs are roughly isometric to
+trees. They note that Question~11.37 of~\cite{LP} asks about the free minimal spanning forest. Products of a regular
+tree with a finite Cayley graph are Cayley graphs of virtually free groups, since the $d$-regular tree is a Cayley
+graph of the free product of $d$ copies of $\mathbb Z_2$. Theorem~\ref{thm:ladder} covers such products with the
+factor $K_2$; Remark~\ref{rem:limit} explains why our methods do not reach the factor $K_3$ over the $3$-regular tree.
+A minimal spanning forest analogue of the phenomenon found in~\cite{PT} would be a Cayley graph of a virtually free
+group with disconnected $F_f$; we do not know whether one exists. For trees, Lyons~\cite{Ly90} proved
+$p_c(T)=1/\operatorname{br}T$; we only use the inequality $p_c(T)\ge1/\operatorname{br}T$, in the form of
+Lemma~\ref{lem:firstmoment}, which we prove. Theorem~\ref{thm:main} answers Question~11.37 of~\cite{LP} in the
+negative for locally finite graphs without a degree bound. Theorem~\ref{thm:br1} gives the positive answer for all
+graphs of bounded degree roughly isometric to trees of branching number one, and Proposition~\ref{prop:blocks} and
+Theorems~\ref{thm:ladder} and~\ref{thm:bundle} give it for further graphs of bounded degree. The case of general
+Cayley graphs of virtually free groups, and the general case of bounded degree, are not settled here.
+
+Section~\ref{sec:prelim} collects known facts about $F_f$ that we use, with proofs for completeness.
+Section~\ref{sec:example} proves Theorem~\ref{thm:main}. Section~\ref{sec:br1} proves Theorem~\ref{thm:br1},
+Section~\ref{sec:ladder} proves Theorem~\ref{thm:ladder}, and Section~\ref{sec:bundle} proves
+Theorem~\ref{thm:bundle}. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $G=(V,E)$ is an infinite, connected, locally finite graph with independent uniform labels $U(e)$. We work
+on the event, of probability one, that the labels are distinct and lie in $(0,1)$. A \emph{lower path} of an edge $e$
+is a finite simple path in $G$ that does not use $e$, joins the endpoints of $e$, and has all labels smaller than
+$U(e)$. For a vertex set $W$, let $\partial W$ be the set of edges with exactly one endpoint in $W$. Parts (a) and~(c)
+of the next lemma are in~\cite[Section~11.2]{LP}; we include the short proofs.
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item[(a)] An edge $e$ is outside $F_f$ if and only if it has a lower path, if and only if it is the edge of largest
+label on a finite simple cycle.
+\item[(b)] The graph $(V,F_f)$ has no cycle. So each of its components is a tree.
+\item[(c)] Let $W$ be a finite nonempty set of vertices with $W\ne V$. Then $\partial W$ is finite and nonempty, and
+its edge of least label lies in $F_f$.
+\item[(d)] Every component of $(V,F_f)$ is infinite.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $e$ has a lower path, that path joins the endpoints of $e$ and has no label $\ge U(e)$, so $e\notin F_f$.
+Conversely, if a path joins the endpoints of $e$ with all labels $<U(e)$, it does not use $e$, and it contains a
+simple path with the same endpoints, whose edges are among its own. That is a lower path. A lower path together with
+$e$ is a finite simple cycle on which $e$ has the largest label, and conversely.
+
+(b) A cycle in $F_f$ would contain a largest edge, which is outside $F_f$ by (a).
+
+(c) The set $\partial W$ is finite since $W$ is finite and $G$ is locally finite. It is nonempty since $G$ is
+connected and $W\ne V$. Let $f$ be its edge of least label. A path joining the endpoints of $f$ without using $f$
+starts in $W$ and ends outside $W$, so it uses another edge of $\partial W$, whose label exceeds $U(f)$. So $f$ has no
+lower path, and $f\in F_f$ by (a).
+
+(d) If a component $K$ were finite, then $K\ne V$, and by (c) an edge of $F_f$ would join $K$ to its complement.
+\end{proof}
+
+The next lemma is the standard description of the minimal spanning tree of a finite graph~\cite[Section~11.1]{LP}.
+
+\begin{lemma}\label{lem:mst}
+Let $H$ be a finite connected graph with distinct edge labels. Let $T_H$ be the set of edges $f$ of $H$ such that no
+path in $H$ that avoids $f$ joins the endpoints of $f$ using only labels smaller than that of $f$. Then $T_H$ is a
+spanning tree of $H$.
+\end{lemma}
+
+\begin{proof}
+A cycle in $T_H$ has an edge of largest label, and the rest of the cycle is a path that excludes it from $T_H$. So
+$T_H$ has no cycle. Suppose $T_H$ does not connect all vertices of $H$. Let $K$ be the vertex set of one component of
+$(V(H),T_H)$. Since $H$ is connected, some edge of $H$ joins $K$ to its complement. Let $f$ be such an edge of least
+label. A path in $H$ avoiding $f$ and joining its endpoints uses another edge between $K$ and its complement, of
+larger label. So $f\in T_H$, which contradicts the choice of $K$.
+\end{proof}
+
+For $s\in(0,1]$ let $G[<s]$ be the subgraph with vertex set $V$ and the edges of label $<s$. It has the law of
+Bernoulli$(s)$ bond percolation. Its connected components are its \emph{clusters}. The next two lemmas are standard; see~\cite{LPS}
+and~\cite[Chapter~11]{LP}.
+
+\begin{lemma}\label{lem:finitecluster}
+Let $s\in(0,1]$ and let $K$ be the vertex set of a finite cluster of $G[<s]$. Then $K$ lies in a single tree of $F_f$.
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the finite connected graph with vertex set $K$ whose edges are the edges of $G$ with both endpoints in $K$
+and label $<s$. Let $f$ be an edge of $H$. Suppose $P$ is a lower path of $f$ in $G$. All labels on $P$ are smaller
+than $U(f)<s$, and $P$ starts in $K$. So every edge of $P$ is an edge of the cluster, and $P$ is a path in $H$. Hence
+$f$ has a lower path in $G$ if and only if it has one in $H$. By Lemma~\ref{lem:basic}(a), $F_f$ contains the set
+$T_H$ of Lemma~\ref{lem:mst}, which is a spanning tree of $H$. So $K$ is connected by edges of $F_f$.
+\end{proof}
+
+An edge is \emph{inter-tree} if its endpoints lie in distinct trees of $F_f$. An inter-tree edge is not in $F_f$.
+
+\begin{lemma}\label{lem:intertree}
+Almost surely, every inter-tree edge $e$ has $U(e)\ge p_c(G)$.
+\end{lemma}
+
+\begin{proof}
+For each rational $s<p_c(G)$ we have $\Pp_s[\text{there is an infinite cluster}]=0$, because the event is increasing
+and $p_c(G)$ is a supremum. So almost surely, for all rational $s<p_c(G)$ at once, every cluster of $G[<s]$ is finite.
+On this event, let $e$ be inter-tree with $U(e)<p_c(G)$, and pick a rational $s$ with $U(e)<s<p_c(G)$. Since $e\notin
+F_f$, it has a lower path $P$ by Lemma~\ref{lem:basic}(a). The edges of $P$ and $e$ have labels $<s$, so the two
+endpoints of $e$ lie in one cluster of $G[<s]$. That cluster is finite, so by Lemma~\ref{lem:finitecluster} the
+endpoints of $e$ lie in one tree. This is a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:pc1}
+If $p_c(G)=1$, then $F_f(G)$ is almost surely a single tree.
+\end{corollary}
+
+This fact is known; it follows readily from an exercise on invasion percolation in~\cite[Chapter~11]{LP}. We give the short deduction from
+Lemma~\ref{lem:intertree}.
+
+\begin{proof}
+All labels are smaller than $1$, so by Lemma~\ref{lem:intertree} there is no inter-tree edge. If $F_f$ had two trees,
+a path in $G$ from one to the other would contain an inter-tree edge.
+\end{proof}
+
+A \emph{cut vertex} of a connected graph is a vertex whose removal disconnects it. A \emph{block} of $G$ is a maximal
+connected subgraph without a cut vertex of its own. Every edge lies in exactly one block, and every simple cycle lies
+in a single block. The following observation is elementary.
+
+\begin{proposition}\label{prop:blocks}
+If every block of $G$ is finite, then $F_f(G)$ is almost surely a single tree.
+\end{proposition}
+
+\begin{proof}
+Let $H$ be a block, a finite connected graph. Let $f$ be an edge of $H$. If $P$ is a lower path of $f$, then $P$
+together with $f$ is a simple cycle, which lies in the block containing $f$, namely $H$. So $f$ has a lower path in
+$G$ if and only if it has one in $H$. By Lemmas~\ref{lem:basic}(a) and~\ref{lem:mst}, the edges of $F_f$ in $H$ form a
+spanning tree of $H$. Any two vertices of $G$ are joined by a path, and the endpoints of each of its edges lie in a
+common block, hence are joined in $F_f$. So $F_f$ is connected.
+\end{proof}
+
+Proposition~\ref{prop:blocks} applies, for example, to the Cayley graph of a free product $A*B$ of finite groups with
+respect to the union of generating sets of $A$ and of $B$: every simple cycle stays in one left coset of $A$ or of
+$B$. For $\mathbb Z_2*\mathbb Z_3$ this graph is roughly isometric to the $3$-regular tree, which has branching number
+$2$~\cite[Chapter~1]{LP}. A Cayley graph of $\mathbb Z_2*\mathbb Z_3$ also appears in an exercise in~\cite[Chapter~11]{LP}.
+
+We also use a first-moment bound on trees. Let $T$ be an infinite, locally finite tree with root $\rho$. A
+\emph{descending path} is a finite or infinite sequence $x_1,x_2,\dots$ of vertices in which each $x_{i+1}$ is a child
+of $x_i$.
+
+The next lemma is the first-moment half of Lyons's theorem $p_c(T)=1/\operatorname{br}T$~\cite{Ly90}. We state it for
+dependent variables with a bound along descending paths, which is the form we use, and include its proof.
+
+\begin{lemma}\label{lem:firstmoment}
+Let $b=\operatorname{br}T<\infty$ and $\eta\ge0$ with $\eta b<1$. Let $(\omega_x)_{x\ne\rho}$ be random variables with
+values in $\{0,1\}$. Suppose that $\Pp[\omega_{x_1}=\dots=\omega_{x_n}=1]\le\eta^n$ for every $n\ge1$ and every
+descending path $x_1,\dots,x_n$. Then almost surely there is no infinite descending path $x_1,x_2,\dots$ of vertices
+other than $\rho$ with $\omega_{x_i}=1$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+If $\eta=0$, then almost surely $\omega_x=0$ for every $x\ne\rho$, and there is no such path. Otherwise fix $\lambda$
+with $b<\lambda<1/\eta$. By~\eqref{eq:br}, $\inf_\Pi\sum_{e(x)\in\Pi}\lambda^{-|x|}=0$. Fix a vertex $v$ and let
+$\varepsilon\in(0,\lambda^{-|v|})$. Choose a cutset $\Pi$ with $\sum_{e(x)\in\Pi}\lambda^{-|x|}<\varepsilon$. Every
+edge $e(x)$ on the path from $\rho$ to $v$ has $|x|\le|v|$, so its term is at least $\lambda^{-|v|}>\varepsilon$, and
+$\Pi$ contains no such edge. Let $x_1,x_2,\dots$ be an infinite descending path with $x_1$ a child of $v$. The path
+from $\rho$ to $v$ followed by $x_1,x_2,\dots$ is an infinite simple path from $\rho$, so it contains an edge of
+$\Pi$, which must be some $e(x_n)$, with $|x_n|=|v|+n$. If $\omega_{x_i}=1$ for all $i$, then $\omega=1$ along the
+descending path $x_1,\dots,x_n$ of length $n$, which is the path from $v$ to $x_n$ without $v$. So the probability
+that such an infinite path from $v$ exists is at most
+\[
+\sum_{e(x)\in\Pi,\ x\text{ below }v}\eta^{|x|-|v|}\le\sum_{e(x)\in\Pi}\lambda^{-(|x|-|v|)}<\lambda^{|v|}\varepsilon .
+\]
+Since $\varepsilon$ is arbitrary, this probability is $0$. There are countably many vertices $v$, and every infinite
+descending path of vertices other than $\rho$ starts at a child of some vertex $v$.
+\end{proof}
+
+\section{The counterexample}\label{sec:example}
+
+\subsection{The graph}
+For $n\ge0$ put $M_n=16^{n+1}$. The graph $G$ has the following vertices:
+\begin{itemize}
+\item \emph{hubs} $v_n^\sigma$ for $n\ge0$ and $\sigma\in\{+,-\}$;
+\item \emph{middle vertices} $w_{n,i}^\sigma$ for $n\ge0$, $\sigma\in\{+,-\}$ and $1\le i\le M_n$.
+\end{itemize}
+Its edges are the \emph{rungs} $R_n=v_n^+v_n^-$ for $n\ge0$, and the \emph{rail edges} $v_n^\sigma w_{n,i}^\sigma$ and
+$w_{n,i}^\sigma v_{n+1}^\sigma$ for all $n,\sigma,i$. The path $v_n^\sigma,w_{n,i}^\sigma,v_{n+1}^\sigma$ is the
+\emph{$i$-th path of section $n$ on side $\sigma$}. The \emph{level} of a vertex is $\ell(v_n^\sigma)=n$ and
+$\ell(w_{n,i}^\sigma)=n$.
+
+\begin{lemma}\label{lem:geometry}
+The graph $G$ is connected, simple, locally finite and planar, and its degrees are unbounded. The level map $\ell$ is
+a rough isometry from $G$ onto $\mathbb N$, with $\alpha=2$ and $\beta=3$ in~\eqref{eq:ri}.
+\end{lemma}
+
+\begin{proof}
+Every middle vertex has exactly the two neighbours $v_n^\sigma$ and $v_{n+1}^\sigma$, which are distinct. The hub
+$v_n^\sigma$ has degree $M_{n-1}+M_n+1$, with $M_{-1}=0$. No two edges have the same pair of endpoints. So $G$ is
+simple and locally finite, and its degrees are unbounded. Every vertex is joined to $v_0^+$ through hubs on its side
+and the rung $R_0$, so $G$ is connected.
+
+For planarity we give a straight-line drawing. Put $v_n^\sigma$ at the point $(n,\sigma1)$ of $\mathbb R^2$, and
+$w_{n,i}^\sigma$ at $(n+\frac12,\sigma(1+\frac{i}{M_n+1}))$. Draw every edge as a segment. The rung $R_n$ is the
+vertical segment from $(n,-1)$ to $(n,1)$. Every rail edge on side $+$ lies in the region $y\ge1$ and meets the line
+$y=1$ only at its hub endpoint; on side $-$ the same holds with $y\le-1$. So a rung meets a rail edge only at a common
+hub, and rail edges on different sides do not meet. Take two rail edges on side $+$. If they lie in sections $n\ne
+n'$, their $x$-ranges are $[n,n+1]$ and $[n',n'+1]$, which meet at most in one integer $m$; at $x=m$ each of the two
+segments is at its hub $(m,1)$. If they lie in the same section $n$ and both start at $(n,1)$, they have different
+slopes, so they meet only at $(n,1)$; the same holds for two edges ending at $(n+1,1)$. An edge in
+$[n,n+\frac12]\times\mathbb R$ and an edge in $[n+\frac12,n+1]\times\mathbb R$ can meet only on the line
+$x=n+\frac12$, at their middle-vertex endpoints, and these coincide only if the two edges share that middle vertex. So
+distinct edges meet only at common endpoints, and the drawing is planar.
+
+Every edge joins vertices whose levels differ by at most $1$, so $|\ell(x)-\ell(y)|\le d(x,y)$. Conversely let
+$\ell(x)=n$ and $\ell(y)=m$. The vertex $x$ is the hub $v_n^\sigma$ or is adjacent to it, for some $\sigma$, and
+similarly $y$ is within distance $1$ of a hub $v_m^{\sigma'}$. Going along side $\sigma$ through one middle vertex per
+section takes $2|n-m|$ steps from $v_n^\sigma$ to $v_m^\sigma$, and the rung $R_m$ takes one more step if
+$\sigma'\ne\sigma$. So $d(x,y)\le2|n-m|+3$. Hence $\frac12d(x,y)-3\le|\ell(x)-\ell(y)|\le2d(x,y)+3$. The map $\ell$ is
+onto $\mathbb N$, since $\ell(v_n^+)=n$.
+\end{proof}
+
+\subsection{Labels}
+Give the edges of $G$ independent uniform labels. Write $U_n=U(R_n)$. For the $i$-th path of section $n$ on side
+$\sigma$, let $Y_{n,i}^\sigma$ be the larger of the labels of its two edges. Let
+\[
+B_n^\sigma=\min_{1\le i\le M_n}Y_{n,i}^\sigma,\qquad \tau_n=2^{-n-1}.
+\]
+Since the labels are distinct, the minimum is attained at a single index $i$. Call the corresponding path the
+\emph{optimal path} $\gamma_n^\sigma$ of section $n$ on side $\sigma$.
+
+\begin{lemma}\label{lem:N0}
+Almost surely there is a finite random $n_*$ such that for every $n\ge n_*$:
+\[
+B_n^+<\tau_n,\qquad B_n^-<\tau_n,\qquad U_j>\tau_n\ \text{for all } j\le n.
+\]
+\end{lemma}
+
+\begin{proof}
+For one path, $\Pp[Y_{n,i}^\sigma<\tau_n]=\tau_n^2$, since its two labels are independent. The $M_n$ paths of section
+$n$ on side $\sigma$ have disjoint edge sets, so
+\[
+\Pp[B_n^\sigma\ge \tau_n]=(1-\tau_n^2)^{M_n}\le\exp(-M_n\tau_n^2)=\exp(-4^{n+1}).
+\]
+A union bound gives $\Pp[\min_{j\le n}U_j\le \tau_n]\le(n+1)\tau_n=(n+1)2^{-n-1}$. Both bounds are summable in $n$. By
+the Borel--Cantelli lemma, almost surely only finitely many of the events $\{B_n^+\ge \tau_n\}$, $\{B_n^-\ge \tau_n\}$
+and $\{\min_{j\le n}U_j\le \tau_n\}$ occur. Let $n_*$ be larger than the indices of all of them.
+\end{proof}
+
+The lemma does not require $U_j>\tau_j$ for every $j$. It says that from level $n_*$ on, every rung up to the current
+level is more expensive than the current optimal paths.
+
+\subsection{Two rays}
+
+\begin{lemma}\label{lem:rails}
+Almost surely, for every $n\ge n_*$ and each $\sigma$, both edges of $\gamma_n^\sigma$ lie in $F_f$.
+\end{lemma}
+
+\begin{proof}
+Fix $n\ge n_*$ and $\sigma$. The middle vertex of $\gamma_n^\sigma$ has degree two. Its two edges form the set
+$\partial\{w\}$ for that vertex $w$, so the lighter of the two edges is in $F_f$ by Lemma~\ref{lem:basic}(c).
+
+For the heavier edge we use a finite cut. Let $S$ be the set of hubs $v_j^\sigma$ with $j\le n$, all middle vertices
+$w_{j,i}^\sigma$ with $j<n$, and those middle vertices $w_{n,i}^\sigma$ whose lighter edge is the edge to
+$v_n^\sigma$. We list the edges of $\partial S$. A hub $v_j^\sigma$ with $j\le n$ is adjacent to the middle vertices
+of sections $j-1$ and $j$ on side $\sigma$, and to $v_j^{-\sigma}$ through $R_j$. A middle vertex $w_{j,i}^\sigma$
+with $j<n$ is adjacent to $v_j^\sigma$ and $v_{j+1}^\sigma$, both in $S$. Consider the $i$-th path of section $n$ on
+side $\sigma$. If its lighter edge is at $v_n^\sigma$, then $w_{n,i}^\sigma\in S$, and its heavier edge
+$w_{n,i}^\sigma v_{n+1}^\sigma$ is in $\partial S$. Otherwise $w_{n,i}^\sigma\notin S$, and its heavier edge
+$v_n^\sigma w_{n,i}^\sigma$ is in $\partial S$. In both cases its lighter edge is not in $\partial S$. Hence $\partial
+S$ consists of the rungs $R_0,\dots,R_n$ and of the heavier edge of each path of section $n$ on side $\sigma$. The
+labels of the latter are the $Y_{n,i}^\sigma$. So the least label on $\partial S$ is $\min(U_0,\dots,U_n,B_n^\sigma)$.
+By Lemma~\ref{lem:N0}, $B_n^\sigma<\tau_n<U_j$ for $j\le n$, so the least label is $B_n^\sigma$, carried by the
+heavier edge of $\gamma_n^\sigma$. The set $S$ is finite, nonempty and not all of $V$, so this edge is in $F_f$ by
+Lemma~\ref{lem:basic}(c).
+\end{proof}
+
+For each $\sigma$ let $\Gamma^\sigma$ be the infinite path formed by the paths $\gamma_n^\sigma$, $n\ge n_*$, in
+order. It starts at $v_{n_*}^\sigma$ and passes through $v_n^\sigma$ for every $n\ge n_*$, in increasing order of $n$.
+Its vertices are distinct, so it is a ray. By Lemma~\ref{lem:rails} all its edges lie in $F_f$. The two rays use
+vertices of different sides, so they are disjoint. The edges of $\Gamma^\sigma$ in section $n$ have labels at most
+$B_n^\sigma<\tau_n$, so the labels along $\Gamma^\sigma$ tend to $0$.
+
+\begin{lemma}\label{lem:separate}
+Almost surely, $\Gamma^+$ and $\Gamma^-$ lie in different trees of $F_f$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal R$ be the event that for every rational $q\in(0,1)$ infinitely many $n$ satisfy $U_n<q$. The rung labels
+are independent and $\sum_n\Pp[U_n<q]=\infty$, so by the second Borel--Cantelli lemma and a countable intersection,
+$\Pp[\mathcal R]=1$. On $\mathcal R$, for every real $\mu>0$ infinitely many $n$ satisfy $U_n<\mu$. We work on
+$\mathcal R$ and on the events of Lemmas~\ref{lem:N0} and~\ref{lem:rails}.
+
+Suppose $\Gamma^+$ and $\Gamma^-$ lie in the same tree. Among the paths in $F_f$ from a vertex of $\Gamma^+$ to a
+vertex of $\Gamma^-$, let $Q$ be a shortest one, from $a\in\Gamma^+$ to $b\in\Gamma^-$. By minimality, no vertex of
+$Q$ other than $a$ lies on $\Gamma^+$, and none other than $b$ lies on $\Gamma^-$. Let $\Lambda$ be the doubly
+infinite path that follows $\Gamma^+$ from infinity back to $a$, then $Q$ from $a$ to $b$, then $\Gamma^-$ from $b$ to
+infinity. Its vertices are distinct and all its edges lie in $F_f$. Its labels tend to $0$ in both directions. So for
+any edge $e_0$ of $\Lambda$, only finitely many edges of $\Lambda$ have label at least $U(e_0)$. Hence $\Lambda$ has
+an edge $e^*$ of largest label, and $\mu=U(e^*)>0$.
+
+Choose $m\ge n_*$ larger than the levels of all vertices of $Q$ and of both endpoints of $e^*$, and with $U_m<\mu$.
+This is possible on $\mathcal R$. The vertices of $\Gamma^+$ before $v_m^+$ have level $<m$ and those after it have
+level $\ge m$. The vertex $a$ lies on $Q$, so $\ell(a)<m$, and $a$ comes before $v_m^+$ on $\Gamma^+$. Likewise $b$
+comes before $v_m^-$ on $\Gamma^-$. Let $\Lambda'$ be the finite part of $\Lambda$ between $v_m^+$ and $v_m^-$. The
+edges of $\Lambda$ outside $\Lambda'$ lie on $\Gamma^\pm$ beyond $v_m^\pm$, and both endpoints of each of them have
+level $\ge m$. So $e^*$ lies on $\Lambda'$. The rung $R_m$ is not on $\Lambda'$: the edges of $\Lambda'$ are rail
+edges or edges of $Q$, and the endpoints of $R_m$ have level $m$, larger than every level on $Q$. So $\Lambda'$
+together with $R_m$ is a finite simple cycle. All labels on it other than $\mu$ are smaller than $\mu$: those on
+$\Lambda'$ because $e^*$ is the largest edge of $\Lambda$, and $U_m<\mu$. So $e^*$ is the largest edge of a finite
+simple cycle, and $e^*\notin F_f$ by Lemma~\ref{lem:basic}(a). This contradicts $e^*\in\Lambda\subseteq F_f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take the graph $G$ above. Lemma~\ref{lem:geometry} gives its geometric properties. We work on the almost sure event on
+which Lemmas~\ref{lem:N0}, \ref{lem:rails} and~\ref{lem:separate} hold. Let $K$ be a tree of $F_f$. By
+Lemma~\ref{lem:basic}(d), $K$ is infinite. The set of vertices of level at most $n_*$ is finite, so $K$ contains a
+vertex $x$ with $\ell(x)>n_*$. If $x$ is a hub, then $x=v_m^\sigma$ with $m>n_*$, and $x$ lies on $\Gamma^\sigma$. If
+$x$ is a middle vertex $w_{m,i}^\sigma$ with $m>n_*$, then, since $K$ is infinite and connected, $x$ has a neighbour
+in $K$, which is $v_m^\sigma$ or $v_{m+1}^\sigma$, a vertex of $\Gamma^\sigma$. In both cases $K$ meets
+$\Gamma^\sigma$ for some $\sigma$. Since $\Gamma^\sigma$ is connected in $F_f$, it lies in $K$. So every tree of $F_f$
+contains $\Gamma^+$ or $\Gamma^-$. By Lemma~\ref{lem:separate} no tree contains both. So $F_f$ has exactly two trees,
+and both are infinite.
+\end{proof}
+
+\begin{remark}\label{rem:prefix}
+Rungs of level below $n_*$ may lie in $F_f$. Such a rung attaches finitely many vertices to one of the two trees; it
+does not join the trees, by Lemma~\ref{lem:separate}. By Theorem~\ref{thm:br1}, a counterexample roughly isometric to
+$\mathbb N$ must have unbounded degrees. In the graph above, $p_c(G)=0$: for $p>0$ the probability that some path of
+section $n$ on side $+$ is open is $1-(1-p^2)^{M_n}$. These events are independent, and $\sum_n(1-p^2)^{M_n}<\infty$,
+so with positive probability all of them occur and $v_0^+$ is in an infinite open cluster.
+\end{remark}
+
+\section{Bounded degree and branching number one}\label{sec:br1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:br1}]
+Fix the root $\rho$ of $T$ used in~\eqref{eq:br}. For a vertex $u$ of $T$ let $T_u$ be the set of $u$ and its
+descendants, let $D_u=\varphi^{-1}(T_u)$, and let $C_u$ be the set of edges of $G$ with exactly one endpoint in $D_u$.
+Put
+\[
+c=\alpha+\beta,\qquad r_0=\lfloor\alpha(2c+\beta)\rfloor,\qquad \kappa=\Delta\sum_{i=0}^{r_0}\Delta^i,\qquad L=\lfloor2c\rfloor+1.
+\]
+
+\emph{Step 1: every endpoint $z$ of an edge of $C_u$ satisfies $d'(\varphi z,u)\le c$, and $|C_u|\le\kappa$.} Let
+$xy\in C_u$ with $\varphi x\notin T_u$ and $\varphi y\in T_u$, where $u\ne\rho$ (for $u=\rho$, $D_u$ is all of $V$ and
+$C_u$ is empty). By~\eqref{eq:ri}, $d'(\varphi x,\varphi y)\le\alpha+\beta=c$. The geodesic of $T$ from $\varphi x$ to
+$\varphi y$ enters $T_u$, and the only edge between $T_u$ and the rest of $T$ is $e(u)$, so the geodesic passes
+through $u$. Hence both $\varphi x$ and $\varphi y$ are within $c$ of $u$. So for any two endpoints $z,z'$ of edges of
+$C_u$ we have $d'(\varphi z,\varphi z')\le2c$, and by~\eqref{eq:ri} $d(z,z')\le\alpha(2c+\beta)$; since distances are
+integers, $d(z,z')\le r_0$. If $C_u$ is not empty, all these endpoints lie in the ball of radius $r_0$ around one of
+them. That ball has at most $\sum_{i=0}^{r_0}\Delta^i$ vertices, each of degree at most $\Delta$. So $|C_u|\le\kappa$.
+
+\emph{Step 2: if $u'$ is a descendant of $u$ with $|u'|-|u|\ge L$, then $C_u\cap C_{u'}=\emptyset$.} An endpoint $z$
+of a common edge would satisfy $d'(\varphi z,u)\le c$ and $d'(\varphi z,u')\le c$ by Step 1, so $d'(u,u')\le2c<L\le
+d'(u,u')$, which is impossible.
+
+\emph{Step 3: an infinite open path crosses the cuts along an end.} Fix a vertex $o$ of $G$ and put
+$j_0=d'(\rho,\varphi o)$. Suppose $o$ lies in an infinite open cluster. That cluster is an infinite, connected,
+locally finite graph, so by K\"onig's lemma it contains an infinite simple path $o=y_0,y_1,y_2,\dots$ of open edges.
+Only finitely many $y_n$ satisfy $d'(\rho,\varphi y_n)\le R$, for every $R$: such vertices are at distance at most
+$\alpha(2R+\beta)$ from each other by~\eqref{eq:ri}, and $G$ is locally finite. Also $d'(\varphi y_n,\varphi
+y_{n+1})\le c$. For a depth $j$, let $n_j$ be such that $d'(\rho,\varphi y_n)>j+c$ for all $n\ge n_j$. If two vertices
+$z,z'$ of $T$ have depth $>j+c$ and $d'(z,z')\le c$, then they have the same ancestor at depth $j$: otherwise the
+geodesic between them passes through a vertex of depth $<j$, and has length $>2c$. So the ancestor of $\varphi y_n$ at
+depth $j$ is the same vertex $\xi_j$ for all $n\ge n_j$. The vertices $\xi_0=\rho,\xi_1,\xi_2,\dots$ form an infinite
+simple path $\xi$ from $\rho$: for $n\ge\max(n_j,n_{j+1})$ the vertex $\xi_j$ is the parent of $\xi_{j+1}$. For every
+$j$ we have $\varphi y_n\in T_{\xi_j}$ for all large $n$. Let $j>j_0$. Then $\varphi o\notin T_{\xi_j}$, since every
+vertex of $T_{\xi_j}$ has depth at least $j>j_0$. So the open path from $o$ to a vertex $y_n$ with $\varphi y_n\in
+T_{\xi_j}$ uses an edge of $C_{\xi_j}$. Hence $C_{\xi_j}$ contains an open edge for every $j>j_0$.
+
+\emph{Step 4: first-moment bound.} Fix $p\in(0,1)$ and put $\theta=1-(1-p)^\kappa<1$ and $\lambda=\theta^{-1/L}>1$. By
+Step 1, each $C_u$ contains an open edge with probability at most $\theta$. Let $\Pi$ be a cutset of $T$. For a vertex
+$w\ne\rho$ of $T$, let $m(w)=\max(0,\lfloor(|w|-j_0)/L\rfloor)$, for $1\le i\le m(w)$ let $u_i(w)$ be the ancestor of
+$w$ at depth $j_0+iL$, and let $\mathcal A_w$ be the event that each of $C_{u_1(w)},\dots,C_{u_{m(w)}(w)}$ contains an
+open edge. Suppose $o$ is in an infinite open cluster, and let $\xi$ be as in Step 3. Since $\Pi$ is a cutset, $\xi$
+contains an edge $e(w)\in\Pi$, and then $w=\xi_{|w|}$. Each $u_i(w)$ is the vertex $\xi_j$ with $j=j_0+iL>j_0$, so
+$\mathcal A_w$ occurs by Step 3. By Step 2 the sets $C_{u_1(w)},\dots,C_{u_{m(w)}(w)}$ are pairwise disjoint, so
+$\Pp_p[\mathcal A_w]\le\theta^{m(w)}$. Hence
+\[
+\Pp_p[o\text{ is in an infinite open cluster}]\le\sum_{e(w)\in\Pi}\theta^{m(w)} .
+\]
+If $|w|\le j_0$ then $\theta^{m(w)}=1\le\theta^{-1-j_0/L}\theta^{|w|/L}$. If $|w|>j_0$ then $m(w)\ge(|w|-j_0)/L-1$,
+and again $\theta^{m(w)}\le\theta^{-1-j_0/L}\theta^{|w|/L}$. Since $\theta^{|w|/L}=\lambda^{-|w|}$,
+\[
+\Pp_p[o\text{ is in an infinite open cluster}]\le\theta^{-1-j_0/L}\sum_{e(w)\in\Pi}\lambda^{-|w|} .
+\]
+As $\lambda>1=\operatorname{br}T$, the infimum of the right side over cutsets is $0$ by~\eqref{eq:br}. So $o$ is
+almost surely not in an infinite open cluster. Taking the union over the countably many vertices $o$, there is almost
+surely no infinite open cluster under $\Pp_p$, for every $p<1$. Hence $p_c(G)=1$, and $F_f(G)$ is almost surely a
+single tree by Corollary~\ref{cor:pc1}.
+\end{proof}
+
+For an infinite, locally finite tree with root $\rho$, let $T_n$ be the set of vertices at depth $n$. An \emph{end} is
+an equivalence class of infinite simple paths, two being equivalent when they share all but finitely many vertices. We
+say that $T$ has \emph{subexponential growth} if $\liminf_n|T_n|^{1/n}=1$.
+
+\begin{corollary}\label{cor:br1}
+Let $T$ be an infinite, locally finite tree with finitely many ends, or with subexponential growth. Then
+$\operatorname{br}T=1$. Hence, if $G$ has bounded degree and satisfies~\eqref{eq:ri} with such a tree, in particular
+if $G$ is a bounded degree graph roughly isometric to $\mathbb N$ or to $\mathbb Z$, then $F_f(G)$ is almost surely a
+single tree.
+\end{corollary}
+
+\begin{proof}
+Let $\lambda>1$. Suppose $T$ has $m$ ends. Let $\Pi_n$ be the set of edges $e(x)$ with $|x|=n$ such that $x$ lies on
+an infinite simple path from $\rho$. Every infinite simple path from $\rho$ contains such an edge, so $\Pi_n$ is a
+cutset. Distinct vertices $x$ at depth $n$ have disjoint sets of descendants, so the ends through them are distinct,
+and $|\Pi_n|\le m$. Hence $\sum_{e(x)\in\Pi_n}\lambda^{-|x|}\le m\lambda^{-n}\to0$. Now suppose $T$ has subexponential
+growth. The edges $e(x)$ with $|x|=n$ form a cutset, with sum $|T_n|\lambda^{-n}$. For infinitely many $n$ we have
+$|T_n|\le((1+\lambda)/2)^n$, and then $|T_n|\lambda^{-n}\le((1+\lambda)/(2\lambda))^n$, which tends to $0$. In both
+cases the infimum in~\eqref{eq:br} is $0$ for every $\lambda>1$, so $\operatorname{br}T=1$. The trees $\mathbb N$ and
+$\mathbb Z$ have one and two ends. The rest follows from Theorem~\ref{thm:br1}.
+\end{proof}
+
+\section{Two layers}\label{sec:ladder}
+
+Let $T$ be an infinite, locally finite tree with $p_c(T)>0$, and let $G=T\square K_2$, with vertices $(x,0)$ and
+$(x,1)$ for $x\in V(T)$. For an edge $e=xy$ of $T$, the two \emph{rails over $e$} are $(x,0)(y,0)$ and $(x,1)(y,1)$.
+For a vertex $x$, the \emph{rung at $x$} is $(x,0)(x,1)$. Let $a_e<b_e$ be the labels of the two rails over $e$, in
+increasing order, and let $u_x$ be the label of the rung at $x$. The rail with label $a_e$ is the \emph{lighter rail}.
+For a finite simple path $P=(y_0,\dots,y_m)$ in $T$ with $m\ge1$, let $\mathcal C(P)$ be the set of edges of $G$
+consisting of both rails over each edge of $P$ and the rungs at $y_0$ and $y_m$.
+
+\begin{lemma}\label{lem:cycles}
+The finite simple cycles of $G$ are exactly the sets $\mathcal C(P)$, for finite simple paths $P$ of $T$ with at least
+one edge.
+\end{lemma}
+
+\begin{proof}
+Each $\mathcal C(P)$ is a simple cycle: go from $(y_0,0)$ to $(y_m,0)$ along the rails of layer $0$, take the rung at
+$y_m$, return along layer $1$, and take the rung at $y_0$.
+
+Conversely let $C$ be a finite simple cycle. Removing the two rails over an edge $e$ of $T$ disconnects $G$, because
+$T$ minus $e$ is disconnected. A cycle crosses each cut an even number of times, so $C$ uses both rails over $e$ or
+neither. Let $S$ be the set of edges $e$ of $T$ whose rails $C$ uses. The rungs form a matching, so $C$ is not made of
+rungs alone, and $S$ is not empty. The map $(x,i)\mapsto x$ sends rails to edges of $T$ and rungs to points. Each
+vertex of $C$ has two edges in $C$, at most one of them a rung, so it is an endpoint of a rail in $C$. Since $C$ is
+connected, its projection is connected, so the edges of $S$ form a finite subtree $T'$ of $T$, and every vertex of $C$
+projects to a vertex of $T'$. Fix a vertex $x$ of $T'$. Count the edges of $C$ at $(x,0)$ and $(x,1)$, with
+multiplicity. Each edge of $T'$ at $x$ contributes $2$ (one rail in each layer), and the rung at $x$ contributes $2$
+if it is used. Each of the two vertices has degree $2$ in $C$ if it is on $C$, and both are on $C$, since $x$ has an
+edge in $T'$ and both rails over that edge are in $C$. So
+\[
+2\deg_{T'}(x)+2\cdot\mathbf 1[\text{the rung at }x\text{ is in }C]=4 .
+\]
+Hence $\deg_{T'}(x)\le2$, so $T'$ is a path $P=(y_0,\dots,y_m)$ with $m\ge1$. For interior vertices of $P$ the rung is
+not used, and for the two end vertices it is used. So $C=\mathcal C(P)$.
+\end{proof}
+
+Since $a_e<b_e$ and every cycle containing a rail over $e$ contains both rails over $e$, the largest label on
+$\mathcal C(P)$ is
+\begin{equation}\label{eq:cyclemax}
+\max\Bigl(u_{y_0},\ u_{y_m},\ \max_{e\in P}b_e\Bigr).
+\end{equation}
+In particular, no lighter rail is the largest edge of a cycle, and all lighter rails lie in $F_f(G)$ by
+Lemma~\ref{lem:basic}(a).
+
+We encode the other edges in an auxiliary graph $A$. Its vertices are the vertices of $T$ and one more vertex $s$. Its
+edges are the edges $e$ of $T$, with labels $b_e$, and an edge $xs$ for every vertex $x$ of $T$, with label $u_x$. The
+vertex $s$ has infinite degree. Let $F_A$ be the set of edges of $A$ that are not the edge of largest label on any
+finite simple cycle of $A$.
+
+\begin{lemma}\label{lem:aux}
+\begin{enumerate}
+\item[(a)] The heavier rail over $e$ is in $F_f(G)$ if and only if $e\in F_A$. The rung at $x$ is in $F_f(G)$ if and only
+if $xs\in F_A$.
+\item[(b)] For every finite nonempty set $W$ of vertices of $T$, the set $\partial_AW$ of edges of $A$ with exactly one endpoint in
+$W$ is finite and nonempty, and its edge of least label lies in $F_A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $T$ is a tree, every finite simple cycle of $A$ passes through $s$. It has the form $s,y_0,\dots,y_m,s$,
+where $(y_0,\dots,y_m)$ is a simple path of $T$, and $m\ge1$ because $A$ has no parallel edges. Its largest label is
+again~\eqref{eq:cyclemax}. By Lemma~\ref{lem:cycles}, the map $P\mapsto\mathcal C(P)$ is a bijection between cycles of
+$A$ and cycles of $G$. It sends the edge $e$ of $T$ to the heavier rail over $e$ and the edge $xs$ to the rung at $x$,
+and it preserves the largest label. Lemma~\ref{lem:basic}(a) gives (a).
+
+(b) The set $\partial_AW$ consists of the finitely many edges of $T$ leaving $W$ and the edges $xs$ for $x\in W$. It
+is finite, and it is nonempty since $W$ is nonempty. A finite simple cycle through its least edge $f$ crosses
+$\partial_AW$ at least twice, so it contains an edge of $\partial_AW$ of larger label. So $f$ is not the largest edge
+of any cycle.
+\end{proof}
+
+\begin{lemma}\label{lem:prim}
+Almost surely, for every vertex $x$ of $T$, there are a simple path $x=y_0,\dots,y_m=y$ in $T$ with $m\ge0$ whose
+edges lie in $F_A$, and the edge $ys\in F_A$.
+\end{lemma}
+
+\begin{proof}
+Fix $x$. Run the following exploration of $A$. Put $W_0=\{x\}$. At step $n$, let $f_n$ be the edge of least label in
+$\partial_AW_n$. If $f_n$ is an edge $zs$, stop. Otherwise $f_n$ is an edge of $T$ joining $W_n$ to a vertex
+$z_{n+1}$, and put $W_{n+1}=W_n\cup\{z_{n+1}\}$. By Lemma~\ref{lem:aux}(b), every $f_n$ is in $F_A$. If the
+exploration stops at step $n$ with $f_n=ys$, then the edges $f_0,\dots,f_{n-1}$ form a tree on $W_n$ containing $x$
+and $y$, and the path in it from $x$ to $y$, followed by $ys$, has the required form. So it suffices to show that the
+exploration stops almost surely.
+
+Also run the same exploration on $T$ alone: $W'_0=\{x\}$, and $W'_{n+1}$ is $W'_n$ together with the endpoint of the
+edge of $T$ of least label $b_e$ leaving $W'_n$. Since $T$ is infinite and locally finite, this never stops, and it
+visits distinct vertices $z_0=x,z_1,z_2,\dots$. The sequence $(z_n)$ is a function of the labels $(b_e)$ alone. As
+long as the exploration of $A$ has not stopped, the least edge of $\partial_AW_n$ is an edge of $T$, and it is then
+the least edge of $T$ leaving $W_n$. So by induction $W_n=W'_n=\{z_0,\dots,z_n\}$ until the exploration of $A$ stops.
+
+Choose $\delta>0$ with $\delta^2<p_c(T)$. The labels $(u_z)$ are independent of $(b_e)$, so given $(b_e)$ the labels
+$u_{z_0},u_{z_1},\dots$ are independent and uniform. Hence almost surely there is $J$ with $u_{z_J}<\delta$. Suppose
+the exploration of $A$ never stops. For $n\ge J$ the edge $z_Js$ lies in $\partial_AW_n$ and is never chosen, so every
+$f_n$ with $n\ge J$ has label $<u_{z_J}<\delta$. Then, by induction on $n$, every $z_n$ with $n\ge J$ is joined to
+$\{z_0,\dots,z_J\}$ by a path of edges of $T$ with $b_e<\delta$. The variables $b_e$ are independent with
+$\Pp[b_e<\delta]=\delta^2$, so the edges with $b_e<\delta$ form Bernoulli$(\delta^2)$ bond percolation on $T$. Since
+$\delta^2<p_c(T)$, all its clusters are finite almost surely. The finitely many clusters of $z_0,\dots,z_J$ then
+cannot contain the infinitely many distinct vertices $z_n$. So the exploration stops almost surely. There are
+countably many vertices $x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ladder}]
+Work on the almost sure event of Lemma~\ref{lem:prim}, with distinct labels. Fix $x$, and take the path
+$x=y_0,\dots,y_m=y$ and the edge $ys$ given by Lemma~\ref{lem:prim}. By Lemma~\ref{lem:aux}(a), the heavier rail over
+every edge of this path is in $F_f(G)$, and so is the lighter rail. So both $(x,0),\dots,(y,0)$ and
+$(x,1),\dots,(y,1)$ are paths in $F_f(G)$. The rung at $y$ is in $F_f(G)$, also by Lemma~\ref{lem:aux}(a). So $(x,0)$
+and $(x,1)$ lie in one tree of $F_f(G)$. For every edge $xy$ of $T$, the lighter rail over $xy$ lies in $F_f(G)$ and
+joins a vertex over $x$ to a vertex over $y$. Since $T$ is connected, all vertices of $G$ lie in one tree. If $T$ has
+maximum degree $\Delta$, there are at most $\Delta^n$ simple paths of length $n$ from a given vertex, so for
+$p<1/\Delta$ the probability that a vertex is in an infinite open cluster is at most $\Delta^np^n\to0$. So
+$p_c(T)\ge1/\Delta>0$.
+\end{proof}
+
+\section{Sealed sets and bundles}\label{sec:bundle}
+
+We return to a general infinite, connected, locally finite graph $G$ with independent uniform labels. For a vertex set
+$W$, let $G[W]$ be the subgraph induced by $W$.
+
+Let $t\in(0,p_c(G)]$. A finite vertex set $W$ with $G[W]$ connected is \emph{$t$-sealed} if the following holds for
+every connected component $O$ of the graph obtained from $G$ by deleting $W$. The set $\mathcal N_W(O)$ of vertices of
+$W$ that have a neighbour in $O$ lies in a single component of the graph with vertex set $W$ and the edges of $G[W]$
+of label $<t$.
+
+\begin{theorem}\label{thm:seal}
+Let $t\in(0,p_c(G)]$ be fixed.
+\begin{enumerate}
+\item[(a)] Almost surely, every $t$-sealed set lies in a single tree of $F_f$.
+\item[(b)] If almost surely every finite vertex set is contained in a $t$-sealed set, then $F_f$ is almost surely a
+single tree.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) We work on the almost sure event on which the labels are distinct, no label equals $t$, and
+Lemma~\ref{lem:intertree} holds. Suppose a $t$-sealed set $W$ meets two trees. Since $G[W]$ is connected, some edge of
+$G[W]$ is inter-tree. Among the finitely many such edges, let $e$ be the one of least label. By
+Lemma~\ref{lem:intertree}, $U(e)\ge p_c(G)\ge t$, so $U(e)>t$. Let $P$ be a lower path of $e$, which exists by
+Lemma~\ref{lem:basic}(a). An \emph{excursion} of $P$ is a subpath of $P$ with at least two edges whose end vertices
+lie in $W$ and whose interior vertices all lie outside $W$. Since $P$ starts and ends in $W$, every edge of $P$ with
+an endpoint outside $W$ lies on exactly one excursion, and every other edge of $P$ has both endpoints in $W$. The
+interior of an excursion is connected and avoids $W$, so it lies in one component $O$, and the two end vertices of the
+excursion lie in $\mathcal N_W(O)$. Since $W$ is $t$-sealed, they are joined by a path in $G[W]$ with all labels
+$<t<U(e)$. Replace every excursion by such a path. The result is a walk in $G[W]$ that joins the endpoints of $e$ and
+has all labels $<U(e)$: the edges of $P$ with both ends in $W$ have labels $<U(e)$, and the replacement paths have
+labels $<t$. In particular the walk does not use $e$. Its two ends lie in distinct trees, so one of its edges is
+inter-tree. That edge lies in $G[W]$ and has label $<U(e)$, which contradicts the choice of $e$.
+
+(b) On the intersection of the event in (a) with the event in (b), any two vertices lie in a common $t$-sealed set,
+hence in one tree.
+\end{proof}
+
+When $p_c(G)=1$ one may take $t=1$; then every finite $W$ with $G[W]$ connected is $1$-sealed, and
+Theorem~\ref{thm:seal}(b) gives Corollary~\ref{cor:pc1} again.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bundle}]
+Let $G$ be a bundle with parameters $(k,h)$ over $T$ with projection $\pi$. Write $\Phi_x=\pi^{-1}(x)$ for the fibres,
+and fix a root $\rho$ of $T$. Put $b=\operatorname{br}T$ and $p^*=p^*(b)$. We first record that $G$ is locally finite
+and roughly isometric to $T$. A vertex of $\Phi_x$ has neighbours only in $\Phi_x$ and in the finitely many fibres
+over neighbours of $x$, all finite. Every edge of $G$ maps to an edge of $T$ or to a point, so $d_T(\pi z,\pi z')\le
+d(z,z')$. A path of length $m$ in $T$ lifts to a path in $G$ of length at most $m+(m+1)(k-1)$, using (B1) inside each
+fibre and (B3) between fibres; so $d(z,z')\le k\,d_T(\pi z,\pi z')+k-1$, and $\pi$ is onto. Hence
+$k^{-1}d(z,z')-(k-1)\le d_T(\pi z,\pi z')\le k\,d(z,z')+(k-1)$, and $\pi$ is a rough isometry with $\alpha=k$ and
+$\beta=k-1$ in~\eqref{eq:ri}.
+
+\emph{Step 1: $p_c(G)\ge p^*$.} If $b=1$ then $p^*=1$; otherwise $0<p^*<1$. Let $p<p^*$. In Bernoulli$(p)$ bond
+percolation on $G$, call a vertex $x\ne\rho$ of $T$ \emph{open} if at least one of the edges of $G$ between $\Phi_x$
+and the fibre of the parent of $x$ is open. By (B3) and independence, these events are independent over $x$, each of
+probability at most $\eta=1-(1-p)^h$. The inequality $p<p^*$ is equivalent to $\eta<1/b$. Suppose $G$ has an infinite
+open cluster $C$. The fibres are finite, so $\pi(C)$ is infinite. By (B2), the open edges of $C$ between fibres
+project to edges $e(x)$ of $T$ with $x$ open, and these connect $\pi(C)$. By K\"onig's lemma, $\pi(C)$ contains an
+infinite simple path of such edges. An infinite simple path in a rooted tree has a vertex of least depth, after which
+it is descending. So there is an infinite descending path of open vertices. By Lemma~\ref{lem:firstmoment} with this
+$\eta$, this has probability $0$. Hence $p_c(G)\ge p^*$.
+
+\emph{Step 2: good fibres.} Put $t=p^*$, so $0<t\le p_c(G)$. Call a vertex $x$ of $T$ \emph{good} if $G[\Phi_x]$ has a
+spanning tree all of whose labels are $<t$, and \emph{bad} otherwise. Fix one spanning tree of $G[\Phi_x]$ for each
+$x$. Its $|\Phi_x|-1\le k-1$ edges all have label $<t$ with probability $t^{|\Phi_x|-1}\ge t^{k-1}$. The events
+$\{x\text{ bad}\}$ depend on disjoint sets of edges, so they are independent, each of probability at most
+$\eta'=1-t^{k-1}$. The hypothesis $f_{k,h}(b)<1$ says $\eta'b<1$. A \emph{bad cluster} is a connected component of the
+subgraph of $T$ induced by the bad vertices. If a bad cluster were infinite, it would contain an infinite simple path,
+and hence, as in Step 1, an infinite descending path of bad vertices. By Lemma~\ref{lem:firstmoment} with
+$\omega_x=\mathbf 1[x\text{ bad}]$ and $\eta'$, this has probability $0$. So almost surely all bad clusters are
+finite.
+
+\emph{Step 3: sealed sets.} Let $S$ be a finite subtree of $T$ such that every vertex of $S$ with a neighbour outside
+$S$ is good. We claim that $W=\pi^{-1}(S)$ is $t$-sealed. The graph $G[W]$ is connected, since each fibre is connected
+by (B1) and each edge of $S$ carries an edge of $G$ by (B3). Let $O$ be a component of $G$ with $W$ deleted. By (B2),
+$\pi(O)$ is a connected set of vertices of $T$, disjoint from $S$, so it lies in one component of $T$ with $S$
+deleted. Since $T$ is a tree and $S$ is a subtree, that component is joined to $S$ by exactly one edge $gg'$, with
+$g\in S$. If $z\in W$ is adjacent to $z'\in O$, then $\pi z\in S$ and $\pi z'\notin S$ are adjacent in $T$ by (B2),
+and $\pi z'$ lies in the component of $\pi(O)$, so $\pi z=g$. Thus $\mathcal N_W(O)\subseteq \Phi_g$. The vertex $g$
+has the neighbour $g'$ outside $S$, so it is good, and $\Phi_g$ is connected by edges of $G[\Phi_g]\subseteq G[W]$
+with labels $<t$. So $W$ is $t$-sealed.
+
+\emph{Step 4: exhaustion.} Work on the almost sure event of Step 2. Let $Z$ be a finite set of vertices of $G$, and
+let $S_0$ be a finite subtree of $T$ containing $\pi(Z)$. Let $\mathcal N(X)$ denote the set of vertices of $T$
+adjacent to a set $X$. Let $\mathcal B$ be the union of the bad clusters that meet $S_0\cup \mathcal N(S_0)$. This is
+a finite union of finite sets. Put $S=S_0\cup \mathcal N(S_0)\cup \mathcal B\cup \mathcal N(\mathcal B)$. It is
+finite, and it is a subtree, since each bad cluster in $\mathcal B$ meets $S_0\cup \mathcal N(S_0)$. Let $v\in S$ have
+a neighbour outside $S$. Then $v\notin S_0\cup \mathcal B$, since all neighbours of $S_0$ and of $\mathcal B$ lie in
+$S$. So $v\in \mathcal N(S_0)\cup \mathcal N(\mathcal B)$. If $v$ were bad, then either $v\in \mathcal N(S_0)$ and its
+bad cluster meets $\mathcal N(S_0)$, or $v\in \mathcal N(\mathcal B)$ and $v$ is adjacent to a bad vertex of $\mathcal
+B$, hence in the same bad cluster. In both cases $v\in \mathcal B$, a contradiction. So $v$ is good. By Step 3,
+$\pi^{-1}(S)$ is a $t$-sealed set containing $Z$. By Theorem~\ref{thm:seal}(b), $F_f(G)$ is almost surely a single
+tree.
+
+\emph{The function $f_{k,h}$.} The map $b\mapsto1-1/b$ is continuous and strictly increasing on $[1,\infty)$, so
+$p^*(b)$ is continuous and strictly decreasing, from $p^*(1)=1$ towards $0$. For $k\ge2$, the function
+$g(b)=1-p^*(b)^{k-1}$ is then continuous and strictly increasing, with $g(1)=0$. So $f_{k,h}(b)=b\,g(b)$ is continuous
+and strictly increasing, with $f_{k,h}(1)=0$, and $f_{k,h}(b)\ge b\,g(2)$ for $b\ge2$, so $f_{k,h}(b)\to\infty$. So
+$b_0(k,h)$ is well defined, $b_0(k,h)>1$, and $f_{k,h}(b)<1$ if and only if $b<b_0(k,h)$. For $k=h=2$,
+$f_{2,2}(b)=b(1-1/b)^{1/2}=\sqrt{b^2-b}$, which equals $1$ when $b^2-b-1=0$, that is, at $b=(1+\sqrt5)/2$. For $k=3$
+and $h=2$ write $q=(1-1/b)^{1/2}$; then $f_{3,2}(b)=b(1-(1-q)^2)=bq(2-q)$. At $b=4/3$, $q=1/2$ and
+$f_{3,2}(4/3)=\frac43\cdot\frac12\cdot\frac32=1$, so $b_0(3,2)=4/3$. For $k=h=3$ and $b=6/5$, we have
+$1-1/b=1/6<0.56^3=0.175616$, so $p^*>0.44$, $p^{*2}>0.1936$, and $f_{3,3}(6/5)<1.2\cdot0.8064<0.97$. Hence
+$b_0(3,3)>6/5$.
+\end{proof}
+
+\begin{remark}\label{rem:limit}
+The method of Theorem~\ref{thm:bundle} uses only the lower bound $p_c(G)$ for the labels of inter-tree edges
+(Lemma~\ref{lem:intertree}), and it needs the good fibres to be common. When $\operatorname{br}T$ is large, the
+condition $f_{k,h}(b)<1$ fails. For example $f_{3,3}(2)>1$, since $p^*(2)=1-2^{-1/3}<0.21$ and $2(1-0.21^2)>1.9$. So
+Theorem~\ref{thm:bundle} does not cover $T\square K_3$ when $T$ is the $3$-regular tree, which has
+$\operatorname{br}T=2$~\cite[Chapter~1]{LP}. We do not know whether $F_f(T\square K_3)$ is almost surely a tree for
+this $T$. This graph is a Cayley graph of a virtually free group, namely $(\mathbb Z_2*\mathbb Z_2*\mathbb Z_2)\times\mathbb
+Z_3$.
+Theorem~\ref{thm:ladder} covers $T\square K_2$ for all such $T$ by a different argument, which uses the special form
+of the cycles of $T\square K_2$ (Lemma~\ref{lem:cycles}).
+\end{remark}
+
+\section*{Code and data availability}
+The paper uses no data and no computer code. All computations are written out in the proofs.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+On 2--3 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed the construction of
+Theorem~\ref{thm:main} and its proof, and Theorems~\ref{thm:br1}, \ref{thm:ladder}, \ref{thm:bundle}
+and~\ref{thm:seal} with their proofs, including Lemma~\ref{lem:prim}. In December 2026 Claude Opus~5.5 (Anthropic),
+working in Claude Code, wrote the proofs out in full, including the planar drawing in Lemma~\ref{lem:geometry} and the
+estimates for $b_0(k,h)$, and wrote the paper. The facts collected in Section~\ref{sec:prelim} are known or elementary,
+and we cite sources where we know them. The author chose the line of problems and directed the work, and is
+responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning its
+dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+$G=(V,E)$, $d$ & infinite connected locally finite graph; its graph distance\\
+$U(e)$ & independent uniform labels on the edges\\
+$F_f$, $F_w$ & free and wired minimal spanning forests; a \emph{tree} of $F_f$ is a component of $(V,F_f)$\\
+$\varphi$, $\alpha$, $\beta$, $d'$ & rough isometry~\eqref{eq:ri}, its constants, the distance of the target graph\\
+$\mathbb N$, $\mathbb Z$ & one-sided and two-sided integer paths\\
+$T$, $\rho$, $|x|$, $e(x)$ & tree, its root, depth of $x$, edge from $x$ to its parent\\
+$\Pi$, $\operatorname{br}T$ & cutset; branching number~\eqref{eq:br}\\
+$T_u$, $T_n$ & $u$ and its descendants; vertices at depth $n$\\
+$\Pp_p$, $p_c(G)$ & Bernoulli$(p)$ bond percolation; critical probability\\
+$G[<s]$, $G[W]$ & edges of label $<s$; subgraph induced by $W$\\
+$\partial W$, $\partial_AW$ & edges with exactly one endpoint in $W$, in $G$ and in $A$\\
+block & maximal connected subgraph without a cut vertex of its own (Proposition~\ref{prop:blocks})\\
+$T_H$ & minimal spanning tree of a finite graph $H$ (Lemma~\ref{lem:mst})\\
+$\eta$, $\omega_x$ & parameter and variables of Lemma~\ref{lem:firstmoment}\\
+$M_n$, $v_n^\sigma$, $w_{n,i}^\sigma$ & $16^{n+1}$; hubs; middle vertices (Section~\ref{sec:example})\\
+$R_n$, $U_n$, $\ell$ & rung at level $n$, its label; level map\\
+$Y_{n,i}^\sigma$, $B_n^\sigma$, $\tau_n$ & larger label on a path of section $n$; its minimum over $i$; $2^{-n-1}$\\
+$n_*$, $\gamma_n^\sigma$, $\Gamma^\sigma$ & random level of Lemma~\ref{lem:N0}; optimal path; ray on side $\sigma$\\
+$S$ & finite cut set in Lemma~\ref{lem:rails}; a finite subtree in Section~\ref{sec:bundle}\\
+$\mathcal R$, $Q$, $\Lambda$, $\Lambda'$, $e^*$, $\mu$, $m$ & objects in the proof of Lemma~\ref{lem:separate}\\
+$\Delta$, $D_u$, $C_u$ & maximum degree; $\varphi^{-1}(T_u)$; edges leaving $D_u$\\
+$c$, $r_0$, $\kappa$, $L$, $j_0$ & constants in the proof of Theorem~\ref{thm:br1}; $j_0=d'(\rho,\varphi o)$\\
+$\theta$, $\lambda$, $m(w)$, $u_i(w)$, $\mathcal A_w$, $\xi$ & objects in the proof of Theorem~\ref{thm:br1}\\
+$C$, $S$, $T'$ & a cycle of $T\square K_2$, its set of base edges, their subtree (Lemma~\ref{lem:cycles})\\
+$a_e$, $b_e$, $u_x$ & labels of the lighter and heavier rail over $e$, and of the rung at $x$, in $T\square K_2$\\
+$\mathcal C(P)$, $A$, $s$, $F_A$ & cycle over a path $P$; auxiliary graph; its extra vertex; its forest\\
+$W_n$, $f_n$, $z_n$, $\delta$, $J$ & exploration in the proof of Lemma~\ref{lem:prim}\\
+$\mathcal N_W(O)$ & vertices of $W$ adjacent to a component $O$ of the complement\\
+$\pi$, $\Phi_x$, $k$, $h$ & bundle projection, fibres $\pi^{-1}(x)$, bounds (B1)--(B3)\\
+$p^*(b)$, $f_{k,h}$, $b_0(k,h)$ & quantities~\eqref{eq:pstar} and the root of $f_{k,h}=1$\\
+$t$ & level in the definition of $t$-sealed sets; $t=p^*$ in the proof of Theorem~\ref{thm:bundle}\\
+$\eta'$, $\mathcal B$, $\mathcal N(X)$ & probability bound for bad fibres; union of bad clusters; neighbours of $X$\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{BLPS} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Uniform spanning forests}, Ann. Probab.
+\textbf{29} (2001), no.~1, 1--65, \url{https://doi.org/10.1214/aop/1008956321}.
+\bibitem{Ly90} R.~Lyons, \emph{Random walks and percolation on trees}, Ann. Probab. \textbf{18} (1990), no.~3,
+931--958.
+\bibitem{LP} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge Series in Statistical and
+Probabilistic Mathematics~42, Cambridge University Press, 2016; electronic version dated 19 August 2026,
+\url{https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf}.
+\bibitem{LPS} R.~Lyons, Y.~Peres and O.~Schramm, \emph{Minimal spanning forests}, Ann. Probab. \textbf{34} (2006),
+no.~5, 1665--1692.
+\bibitem{PT} G.~Pete and \'A.~Tim\'ar, \emph{The free uniform spanning forest is disconnected in some virtually free
+groups, depending on the generator set}, Ann. Probab. \textbf{50} (2022), no.~6, 2218--2243; \arxiv{2006.06387}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
