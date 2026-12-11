@@ -8,4 +8,4 @@ Lyons and Peres asked whether the free minimal spanning forest of a graph roughl
 
 The paper is `main.pdf`; its LaTeX source is `main.tex`.
 
-DOI: [10.5281/zenodo.24884840](https://doi.org/10.5281/zenodo.24884840)
+DOI: [10.5281/zenodo.25076999](https://doi.org/10.5281/zenodo.25076999) (version 2; version 1 is [10.5281/zenodo.24884840](https://doi.org/10.5281/zenodo.24884840))
