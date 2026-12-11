@@ -31,7 +31,8 @@ Lyons and Peres asked whether the free minimal spanning forest of a graph roughl
 a tree (Question~11.37 of their 2016 book). As worded, the question puts no bound on the degrees, and the answer is
 no. We give a connected, locally finite, simple, planar graph that is roughly isometric to the one-sided path
 $\mathbb N$ and whose free minimal spanning forest has exactly two components almost surely. This counterexample
-needs unbounded degrees. Our second main result gives the answer yes for every graph of bounded degree that is roughly
+needs unbounded degrees. A modification of the construction gives a graph roughly isometric to $\mathbb N$ whose free
+minimal spanning forest has infinitely many components almost surely. Our second main result gives the answer yes for every graph of bounded degree that is roughly
 isometric to a tree of branching number one. Examples are $\mathbb N$, $\mathbb Z$, any tree with finitely many ends,
 and any tree of subexponential growth. Such a graph has critical probability $1$ for bond percolation, and its free
 minimal spanning forest is almost surely a tree. Without a degree bound, a graph roughly isometric to $\mathbb N$ can
@@ -80,6 +81,16 @@ parallel paths of length two. Along each rail the cheapest path through a sectio
 quickly. The rungs of the first $n$ levels are all more expensive than that, from some level on. Each rail then
 carries a ray of the forest, and a rung of small label far out removes the largest edge of any forest path between the
 two rays.
+
+\begin{theorem}\label{thm:many}
+There is a connected, locally finite, simple graph $G'$ with a rough isometry from $G'$ onto $\mathbb N$ such that
+almost surely $F_f(G')$ has infinitely many components. The degrees of $G'$ are unbounded.
+\end{theorem}
+
+Theorem~\ref{thm:many} is proved in Section~\ref{sec:many}. The graph is a common rail of sections as in
+Theorem~\ref{thm:main}, with infinitely many further rails attached to it by rungs, one rail starting at each level. It
+is not planar.
+
 
 The counterexample rests on unbounded degrees. Without a degree bound, a graph roughly isometric to $\mathbb N$ can
 have $p_c=0$, as the graph of Theorem~\ref{thm:main} does (Remark~\ref{rem:prefix}), whereas every bounded-degree
@@ -181,7 +192,7 @@ Theorems~\ref{thm:ladder} and~\ref{thm:bundle} give it for further graphs of bou
 Cayley graphs of virtually free groups, and the general case of bounded degree, are not settled here.
 
 Section~\ref{sec:prelim} collects known facts about $F_f$ that we use, with proofs for completeness.
-Section~\ref{sec:example} proves Theorem~\ref{thm:main}. Section~\ref{sec:br1} proves Theorem~\ref{thm:br1},
+Section~\ref{sec:example} proves Theorem~\ref{thm:main}, and Section~\ref{sec:many} proves Theorem~\ref{thm:many}. Section~\ref{sec:br1} proves Theorem~\ref{thm:br1},
 Section~\ref{sec:ladder} proves Theorem~\ref{thm:ladder}, and Section~\ref{sec:bundle} proves
 Theorem~\ref{thm:bundle}. The symbols are listed in Appendix~\ref{app:symbols}.
 
@@ -485,6 +496,65 @@ $\mathbb N$ must have unbounded degrees. In the graph above, $p_c(G)=0$: for $p>
 section $n$ on side $+$ is open is $1-(1-p^2)^{M_n}$. These events are independent, and $\sum_n(1-p^2)^{M_n}<\infty$,
 so with positive probability all of them occur and $v_0^+$ is in an infinite open cluster.
 \end{remark}
+
+\section{Infinitely many trees}\label{sec:many}
+
+The graph $G'$ has rails indexed by $j\in\{o\}\cup\{0,1,2,\dots\}$. The common rail $o$ starts at level $0$ and
+rail $j$ starts at level $j$; put $s(o)=0$ and $s(j)=j$. For each rail $r$ and each $n\ge s(r)$ there is a hub
+$v_n^r$, and for $1\le i\le M_n$ a middle vertex $w_{n,i}^r$ joined to $v_n^r$ and to $v_{n+1}^r$, with
+$M_n=16^{n+1}$ as in Section~\ref{sec:example}. For each $j\ge0$ and $n\ge j$ there is a rung $R_{j,n}=v_n^jv_n^o$.
+The level of $v_n^r$ and of $w_{n,i}^r$ is $n$.
+
+\begin{lemma}\label{lem:geometry2}
+The graph $G'$ is connected, simple and locally finite, and its degrees are unbounded. The level map is a rough
+isometry from $G'$ onto $\mathbb N$, with $\alpha=2$ and $\beta=4$ in~\eqref{eq:ri}.
+\end{lemma}
+
+\begin{proof}
+The hub $v_n^o$ has degree $M_{n-1}+M_n+n+1$, with $M_{-1}=0$, and the hub $v_n^j$ has degree at most
+$M_{n-1}+M_n+1$; middle vertices have degree two. So $G'$ is locally finite with unbounded degrees, and it is simple.
+Rail $j$ is joined to the common rail by $R_{j,j}$, so $G'$ is connected. Every edge joins levels differing by at most
+one, so $|\ell(x)-\ell(y)|\le d(x,y)$. Every vertex of level $n$ is within distance two of $v_n^o$: a hub $v_n^j$ by
+the rung $R_{j,n}$, a middle vertex through its hub at level $n$. The hubs $v_n^o$ and $v_m^o$ are at distance at
+most $2|n-m|$. Hence $d(x,y)\le2|\ell(x)-\ell(y)|+4$, and the level map is onto $\mathbb N$.
+\end{proof}
+
+Give the edges independent uniform labels. Write $U_{j,n}=U(R_{j,n})$, let $B_n^r$ be the least, over the $M_n$
+paths of section $n$ on rail $r$, of the larger label on the path, and let $\gamma_n^r$ be the path attaining it. Put
+$\tau_n=2^{-n-1}$ as before. Let $V_j$ be the set of hubs and middle vertices of rail $j$. The only edges of $G'$ with
+exactly one endpoint in $V_j$ are the rungs $R_{j,n}$, $n\ge j$.
+
+\begin{lemma}\label{lem:rail}
+Fix $j\ge0$ and $n\ge j$. Suppose that $U_{j,n}>\tau_n$, that $B_i^j<\tau_i$ and $B_i^o<\tau_i$ for every $i\ge n$,
+and that $U_{j,m}<U_{j,n}$ for some $m>n$. Then $R_{j,n}\notin F_f(G')$.
+\end{lemma}
+
+\begin{proof}
+Follow $\gamma_n^j,\dots,\gamma_{m-1}^j$ from $v_n^j$ to $v_m^j$, the rung $R_{j,m}$, then $\gamma_{m-1}^o,\dots,
+\gamma_n^o$ from $v_m^o$ back to $v_n^o$, and the rung $R_{j,n}$. The result is a finite simple cycle: the two rail
+paths use vertices of different rails. Every rail edge on it lies in a section $i$ with $n\le i<m$ and has label at
+most $\max(B_i^j,B_i^o)<\tau_i\le\tau_n<U_{j,n}$, and $U_{j,m}<U_{j,n}$. So $R_{j,n}$ is the largest edge of the
+cycle, and it is not in $F_f(G')$ by Lemma~\ref{lem:basic}(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+Lemma~\ref{lem:geometry2} gives the geometry. As in the proof of Lemma~\ref{lem:N0},
+$\Pp[B_n^r\ge\tau_n]\le\exp(-4^{n+1})$, which is summable in $n$, so almost surely there is a finite $n_1$ with
+$B_i^o<\tau_i$ for all $i\ge n_1$. For $j\ge1$ let $\mathcal E_j$ be the event that $U_{j,n}>\tau_n$ and $B_n^j<\tau_n$ for
+every $n\ge j$. Then
+\[
+\Pp[\mathcal E_j^c]\le\sum_{n\ge j}\bigl(\tau_n+\exp(-4^{n+1})\bigr)\le\frac12+\sum_{n\ge1}\exp(-4^{n+1})<\frac23 .
+\]
+The events $\mathcal E_j$ depend on disjoint sets of labels, so they are independent, and by the second Borel--Cantelli lemma
+infinitely many of them occur almost surely. Also almost surely, for every $j$ and every $n\ge j$, some $m>n$ has
+$U_{j,m}<U_{j,n}$, since $U_{j,n}>0$ and the independent labels $U_{j,m}$ fall below any fixed positive level
+infinitely often.
+
+Work on the intersection of these events, and take $j\ge n_1$ with $\mathcal E_j$; there are infinitely many such $j$. For every
+$n\ge j$ the hypotheses of Lemma~\ref{lem:rail} hold, so no rung $R_{j,n}$ is in $F_f(G')$. Hence no edge of
+$F_f(G')$ has exactly one endpoint in $V_j$, and $V_j$ is a union of trees of $F_f(G')$. The sets $V_j$ are disjoint
+and nonempty, so $F_f(G')$ has infinitely many trees.
+\end{proof}
 
 \section{Bounded degree and branching number one}\label{sec:br1}
 
@@ -823,7 +893,8 @@ On 2--3 December 2026 a Codex agent (OpenAI), working on a list of open problems
 Theorem~\ref{thm:main} and its proof, and Theorems~\ref{thm:br1}, \ref{thm:ladder}, \ref{thm:bundle}
 and~\ref{thm:seal} with their proofs, including Lemma~\ref{lem:prim}. In December 2026 Claude Opus~5.5 (Anthropic),
 working in Claude Code, wrote the proofs out in full, including the planar drawing in Lemma~\ref{lem:geometry} and the
-estimates for $b_0(k,h)$, and wrote the paper. The facts collected in Section~\ref{sec:prelim} are known or elementary,
+estimates for $b_0(k,h)$, and wrote the paper. On 10 December 2026 a Codex agent proposed the construction of Theorem~\ref{thm:many} and its
+proof; Claude Opus~5.5 checked it and wrote Section~\ref{sec:many} in the notation of Section~\ref{sec:example}. The facts collected in Section~\ref{sec:prelim} are known or elementary,
 and we cite sources where we know them. The author chose the line of problems and directed the work, and is
 responsible for every mathematical claim in the paper, for any remaining error, and for decisions concerning its
 dissemination.
@@ -853,6 +924,9 @@ $Y_{n,i}^\sigma$, $B_n^\sigma$, $\tau_n$ & larger label on a path of section $n$
 $n_*$, $\gamma_n^\sigma$, $\Gamma^\sigma$ & random level of Lemma~\ref{lem:N0}; optimal path; ray on side $\sigma$\\
 $S$ & finite cut set in Lemma~\ref{lem:rails}; a finite subtree in Section~\ref{sec:bundle}\\
 $\mathcal R$, $Q$, $\Lambda$, $\Lambda'$, $e^*$, $\mu$, $m$ & objects in the proof of Lemma~\ref{lem:separate}\\
+$G'$, $v_n^r$, $w_{n,i}^r$, $s(r)$ & graph of Theorem~\ref{thm:many}; hubs and middle vertices of rail $r$; its first level\\
+$R_{j,n}$, $U_{j,n}$, $B_n^r$, $\gamma_n^r$ & rung from rail $j$ to the common rail $o$ at level $n$, its label; as $B_n^\sigma$, $\gamma_n^\sigma$ for rail $r$\\
+$V_j$, $n_1$, $\mathcal E_j$ & vertices of rail $j$; random level and events in the proof of Theorem~\ref{thm:many}\\
 $\Delta$, $D_u$, $C_u$ & maximum degree; $\varphi^{-1}(T_u)$; edges leaving $D_u$\\
 $c$, $r_0$, $\kappa$, $L$, $j_0$ & constants in the proof of Theorem~\ref{thm:br1}; $j_0=d'(\rho,\varphi o)$\\
 $\theta$, $\lambda$, $m(w)$, $u_i(w)$, $\mathcal A_w$, $\xi$ & objects in the proof of Theorem~\ref{thm:br1}\\
